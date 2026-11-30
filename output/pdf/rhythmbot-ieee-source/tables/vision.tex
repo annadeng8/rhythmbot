@@ -1,0 +1,17 @@
+\begin{table*}[!t]
+\caption{We compare perception variants in our dual-stylus camera environment at $960\times720$. Frozen: original neural detector. Adapted: camera-fine-tuned detector. Merged: adapted detector plus path merging. All values are completion percentages; BC reports three-seed mean $\pm$ sample SD. Later columns are follow-up evaluations on reused charts, not fresh holdouts. The frozen CAP feedback-2 value is 180/323; its later rerun was 181/323.}
+\label{tab:vision}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Controller & Color/shape & Frozen neural & Adapted & Merged\\
+\midrule
+Classical & 89.2 & 84.5 & 87.0 & 87.6\\
+CAP initial & 78.0 & 46.1 & 78.6 & 78.9\\
+CAP feedback 1 & 78.6 & 48.6 & 79.3 & 80.2\\
+CAP feedback 2 & 78.0 & 55.7 & 76.5 & 76.8\\
+MLP BC & $37.3\pm1.8$ & $55.3\pm2.3$ & Not run & Not run\\
+Diffusion BC & $56.0\pm15.9$ & $55.6\pm13.1$ & Not run & Not run\\
+\bottomrule
+\end{tabular}
+\end{table*}

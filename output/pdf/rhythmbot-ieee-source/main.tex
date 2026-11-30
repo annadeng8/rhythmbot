@@ -1,0 +1,192 @@
+% IEEE conference authoring scaffold, NOT a finished submission.
+% Replace all \authorprompt{} blocks with student-authored prose.
+% Writing policy: https://manipulation.csail.mit.edu/Fall2026/GAI-Comm.pdf
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\authorprompt}[1]{\par\noindent\textit{[Author input: #1]}\par}
+\begin{document}
+\title{RhythmBot: Visual Rhythm-Game Control with Simulated Robot Arms}
+\author{\IEEEauthorblockN{Anna Deng and Yifan Kang}
+\IEEEauthorblockA{Massachusetts Institute of Technology}}
+\maketitle
+\begin{abstract}
+\authorprompt{About 150 words. Write the problem, the compared methods, one
+or two numerical findings, and the main limitation. Do not claim physical
+robot deployment or universally real-time execution.}
+\end{abstract}
+\begin{IEEEkeywords}
+robotic manipulation, visual control, behavior cloning, code as policy
+\end{IEEEkeywords}
+\noindent\textbf{Working template, not a submission.} Bracketed prompts require
+student-authored text. Our shared project results are assembled below; prose prompts still require author input.
+
+\section{Introduction}
+\authorprompt{About 250 words. Explain why timing, continuous contact, and
+bimanual execution make rhythm-game manipulation interesting. State your
+research questions and what this project contributes. Explain the connection
+to course material. Distinguish the custom Sekai-inspired display from the
+original game.}
+
+\section{Related Work}
+\authorprompt{About 300 words. Compare your design with generated robot
+programs~\cite{liang2022code}, diffusion action policies~\cite{chi2023diffusion},
+and the closed-loop distribution issue studied in imitation
+learning~\cite{ross2011dagger}. Use the reading notes in AUTHORING\_GUIDE.txt,
+verify the papers, and explain both similarities and differences. Cite
+GuitarHeroBot~\cite{guitarherobot} for prior project inspiration and
+Drake~\cite{drake} for reused infrastructure. Do not imply DAgger was implemented
+or that our diffusion model reproduces the paper's complete architecture.}
+
+\section{Technical Approach}
+\subsection{Task, environment, and robot control}
+\authorprompt{Part of a 750-word methods section. Define taps, holds, slides,
+and the three configurations in Table~\ref{tab:setups}. Describe camera RGB, rectification,
+detection, tracking, trajectories, and differential inverse kinematics.
+Explain joint limits, lane-based hand assignment, and overlapping handoffs.
+Describe geometric contact sensing; do not claim force feedback or validated
+robot--robot collision avoidance. Explain how simulation state is used by the
+renderer/judge but withheld from vision.}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.48\linewidth]{assets/single-arm.png}\hfill
+\includegraphics[width=.48\linewidth]{assets/camera.png}
+\caption{Single-arm (left) and dual-stylus (right) Drake environments.
+These are Meshcat observer views, separate from the fixed control camera.}
+\label{fig:environment}
+\end{figure}
+\subsection{Classical, generated, and learned controllers}
+\authorprompt{Explain classical scheduling, the three-stage Codex CAP feedback
+chain, and classical demonstrations for BC. Define the BC observation and
+16-step action chunk. Contrast MLP regression with diffusion sampling:
+ten sampling steps, four-tick execution. State that BC uses tracked-note
+features, not a direct image-to-torque mapping. Describe the shared hand router.}
+\subsection{Visual adaptation and slide-path tracking}
+\authorprompt{Explain original neural detector, camera fine-tuning, and
+successive-path merging as distinct changes. Discuss the slide-path prediction
+format and preservation of earlier future points. Distinguish the camera
+fine-tuned model from the separate plain-screen zigzag-fine-tuned model.}
+
+\section{Experimental Design}
+\authorprompt{About 350 words. Document 48 training, six validation, and 11
+original test charts; 323 test notes (291 taps, 16 holds, 16 slides); three BC
+training seeds and one CAP chain. Describe the original 330-run ablation,
+220 frozen-detector comparisons, 66 live BC runs, 132 camera-fine-tuning runs,
+and 44 merged-path runs as separate campaigns. Also document our single-arm
+24-chart evaluation and the two-gripper ablation; do not pool their denominators. Describe completion/contact/tail
+metrics and the 33.3 ms maximum-lag criterion. Explain train-only fine-tuning
+but acknowledge that later fixes were motivated by failures on the reused
+test set. Define averages and distinguish sampling seeds from training seeds.}
+
+\input{tables/setups.tex}
+
+\section{Results}
+\subsection{Single-arm visual control}
+\authorprompt{Within the 650-word results budget, explain our single-arm
+comparison in Table~\ref{tab:single} and Fig.~\ref{fig:single-results}.
+Discuss both all-note and slide completion, including regressions on the
+unseen song. Define the self-test and feedback CAP variants; they are not
+the same programs as the dual-stylus initial/feedback chain. Use ``we'' to
+describe the shared project, not separate member-owned evaluations.}
+\input{tables/single-arm.tex}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.98\textwidth]{assets/single-arm-results.pdf}
+\caption{We compare our single-arm controllers on the same 24 charts.
+Left: all-note completion (1,810 notes); right: slide completion (57 slides).
+The paired changes combine plain-screen zigzag adaptation and path merging.
+Each bar represents one evaluated policy/model configuration, not a mean
+across independent training seeds.}
+\label{fig:single-results}
+\end{figure*}
+
+\subsection{Two-gripper slide-path ablation}
+\authorprompt{Interpret our model/tracker ablation while holding the two-gripper
+plain-screen setup fixed. Compare original versus zigzag-adapted models and
+replacement versus merging. The oracle line is a reference, not proof of an
+optimal upper bound. Avoid attributing differences from styluses solely to arm count.}
+\input{tables/gripper.tex}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{assets/gripper-slides.pdf}
+\caption{We isolate detector and tracker changes with classical control and
+two grippers. Bars show completed slides out of 16; the dashed line is our
+oracle-input result. ``Zigzag'' means adaptation to plain-screen zigzag charts,
+not the separate camera-fine-tuned detector.}
+\label{fig:gripper-slides}
+\end{figure}
+
+\subsection{Two-stylus observation and controller comparison}
+\authorprompt{Interpret our frozen oracle/direct-screen/camera comparison in
+Table~\ref{tab:base}. Discuss CAP camera slides (6/16, 2/16, 0/16 across
+revisions), the effect of two-contact capacity, and BC seed variability.
+Do not equate execution without errors with successful note completion.}
+\input{tables/baseline.tex}
+
+\subsection{Camera adaptation across controllers}
+\authorprompt{Interpret Table~\ref{tab:vision} and Fig.~\ref{fig:camera-results}.
+Discuss method-dependent changes, not a universal neural-versus-color ranking.
+Classical slides: frozen neural 0/16, camera-adapted 7/16, merged 9/16,
+color 10/16. Follow-up fixes reuse diagnosed charts and require fresh-chart
+confirmation. The table preserves the frozen zero-shot CAP feedback-2 result
+(180/323), not its later 181/323 rerun.}
+\input{tables/vision.tex}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.98\textwidth]{assets/camera-results.pdf}
+\caption{We compare perception variants in the two-stylus $960\times720$
+camera setup on 11 charts. BC error bars are sample standard deviations across
+three training seeds; CAP has one feedback chain. The two adapted-perception
+BC conditions marked ``Not run'' are missing experiments, not zero scores.
+Frozen and follow-up columns retain their own source results.}
+\label{fig:camera-results}
+\end{figure*}
+
+\subsection{Live dual-stylus execution}
+\authorprompt{Interpret our sequential timing tests in Table~\ref{tab:timing}.
+State the $640\times480$ camera resolution, original diffusion sampling cost,
+and strict one-frame accumulated-lag limit. Separate throughput from accuracy.
+The latest tracker and fine-tuned neural pipeline have not been fully retested
+for real-time performance.}
+\input{tables/timing.tex}
+
+\clearpage % Keep all prepared result exhibits before discussion in the scaffold.
+\section{Discussion and Next Steps}
+\authorprompt{About 300 words. Discuss controller-dependent perception effects,
+slide tracking and latency. Separate evidence from hypotheses. Identify
+remaining BC/adaptation tests, fresh-chart validation and live retesting.
+Explain limited seeds, fixed calibration, geometric contact and unvalidated
+collision avoidance.}
+
+\section{Conclusion}
+\authorprompt{About 100 words. Answer the research questions using the results
+actually obtained. State the main lesson and the most important unresolved
+limitation without introducing new results.}
+
+\section{Team Contributions}
+\authorprompt{About 100 words. Both authors must confirm their responsibilities.
+Starting points to verify: Anna---neural perception, fine-tuning, slide tracking;
+Yifan---dual-arm camera, CAP/BC studies, live evaluation. Specify shared work,
+human decisions, reused components, and coding assistance accurately.}
+
+\section{Overlap with Other Research or Coursework}
+\authorprompt{About 50 words. For each member, confirm actual research or
+other-course overlap, or explicitly confirm none. Distinguish existing code,
+data and results from this course's new work. This information is pending.}
+
+\section*{Acknowledgments: AI Use}
+\authorprompt{Outside the 3000-word target. Identify AI tools, affected sections
+and artifacts, and level of assistance. Known uses: Codex for project code,
+experiments, all six result tables, three quantitative plots, this template,
+and dual-arm CAP generation; repository
+records identify Claude for earlier single-arm CAP. Confirm all other usage.
+Cite sources used in AI-assisted literature work. Follow both course policies.
+Replace earlier AI-generated prose with student writing; do not assert
+completed author review before it occurs. See AUTHORING\_GUIDE.txt.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,170 @@
+RhythmBot IEEE conference authoring kit -- November 30, 2026
+
+STATUS
+This is a writing scaffold, not a finished or submission-ready paper. It
+contains prompts, data tables, existing simulator images, and verified
+bibliographic entries. It deliberately does not substitute AI-written
+methods or results interpretation for the students' own writing. The
+previous article-style report was AI-generated draft material; do not submit
+it unchanged or relabel it as independently authored text.
+
+FORMAT / BUILD
+Standard \documentclass[conference]{IEEEtran}, without geometry overrides,
+manual font shrinking. A temporary page break keeps the prepared result
+exhibits before discussion in this scaffold; reconsider it when adding prose. Upload this ZIP to Overleaf,
+choose main.tex and pdfLaTeX. Overleaf supplies IEEEtran. Local build:
+  pdflatex main.tex
+  bibtex main
+  pdflatex main.tex
+  pdflatex main.tex
+Replace every \authorprompt{...} block and remove the visible template notice.
+Use \cite{key} when discussing a source; references use IEEEtran.bst.
+The selected Code as Policies citation is its verified 2022 arXiv version;
+Diffusion Policy is the 2023 RSS version (not the expanded IJRR author list).
+
+COURSE REQUIREMENTS (checked November 30, 2026)
+https://manipulation.csail.mit.edu/Fall2026/project.html
+Two-person reports: around 3000 words, excluding figures, references, and
+AI acknowledgment. This kit is NOT a 3000-word finished report.
+Suggested prose allocation, total 3000:
+  Abstract                         150
+  Introduction                     250
+  Related work                     300
+  Technical approach               750
+  Experimental design              350
+  Results                          650
+  Discussion / next steps          300
+  Conclusion                       100
+  Member contributions             100
+  Research / course overlap         50
+
+AI POLICIES
+Communication: https://manipulation.csail.mit.edu/Fall2026/GAI-Comm.pdf
+Technical: https://manipulation.csail.mit.edu/Fall2026/GAI-Tech.pdf
+The communication policy distinguishes assisted writing from generated
+writing, permits attributed literature and editorial assistance, and excludes
+AI-generated methods/results prose. Acknowledgments must identify systems,
+affected sections, and level of use. Technical-assignment permission does not
+replace the communication policy. The authors must make and explain their
+own choices, review the sources, and write the actual paper.
+
+RELATED-WORK READING NOTES (AI-assisted; verify against original papers)
+These notes are preparation, not a replacement for author-written comparison.
+
+1. Liang et al., Code as Policies (2022 arXiv).
+   https://code-as-policies.github.io/
+   https://arxiv.org/abs/2209.07753
+   Core connection: executable language-model-generated robot programs.
+   Compare: our fixed task API, training-feedback revisions, and no online
+   model queries during control ticks. Do not imply an exact reproduction.
+   Question to answer: why expose structured note estimates to generated code?
+
+2. Chi et al., Diffusion Policy (RSS 2023).
+   https://diffusion-policy.cs.columbia.edu/
+   Core connection: conditional diffusion over action sequences, deployed
+   with receding-horizon execution. Our evaluated model uses structured note
+   features and an MLP denoiser, not the full visuomotor architecture.
+   Question: what distributional expressiveness is gained, and what inference
+   cost is measured? Motivation is not proof of the cause of a score gain.
+
+3. Ross, Gordon, and Bagnell, DAgger (AISTATS 2011).
+   https://proceedings.mlr.press/v15/ross11a.html
+   Core connection: actions change future observations, challenging the iid
+   assumption of supervised imitation. We do not implement dataset
+   aggregation. Use this to motivate a potential remedy, not to claim that
+   covariate shift was isolated as the cause of our failures.
+
+4. GuitarHeroBot repository.
+   https://github.com/JRed46/GuitarHeroBot
+   Prior course project and repository, not presented as a peer-reviewed paper.
+   Our docs/HISTORY.md credits design inspiration and imported Slow Ride
+   charts. Audit actual reuse before stating whether code was copied, adapted,
+   or reimplemented; do not invent provenance from similar behavior.
+
+5. Drake.
+   https://drake.mit.edu/
+   Reused simulation, robot models and differential IK infrastructure. Explain
+   what the project builds on top rather than claiming these as new algorithms.
+
+EVIDENCE MAP (paths relative to repository root)
+- Baseline table: results/yifan-final-v1/summary.json and README.md.
+- Frozen neural and timing: results/remaining-study-v1/summary.json,
+  verification.json, and README.md.
+- Camera fine-tuning: results/sekai-finetune-v1/summary.json and README.md.
+- Fine-tuning plus path merge: results/slide-path-v1/sekai-camera/summary.json
+  and results/slide-path-v1/README.md.
+- Per-arm splitting: rhythmbot/handoff.py.
+- Robot and contact model: rhythmbot/robot.py; scoring: rhythmbot/judge.py.
+- Learned feature/action encoding: rhythmbot/bc/features.py.
+- Training settings: rhythmbot/final_study.py, fit().
+- Original BC: state encoder, 16-step chunks, 256-d embedding; 60 epochs,
+  batch 256, AdamW lr3e-4, weight decay1e-4; validation-based checkpointing.
+- Detector camera adaptation: 12 epochs, lr3e-4, final epoch retained;
+  29,112 train and 1,899 validation frames. Do not conflate this selection
+  rule with BC's validation-based checkpoint selection.
+
+NUMBERS AND BOUNDARIES TO CHECK
+- Original test charts: 323 notes = 291 taps + 16 holds + 16 slides.
+- Original campaign330, frozen vision220, liveBC66, fine-tuning132,
+  merged-camera44 are separate campaigns, not independent datasets.
+- BC SD is across three training seeds, not a confidence interval and not
+  repeated diffusion inference seeds.
+- Original CAP-feedback2 zero-shot score180/323=55.7%; later rerun181/323=56.0%.
+  Table uses original frozen numbers and labels the later columns separately.
+- MLP 1.002 wall/sim and17/33 lag passes; diffusion1.262 and0/33.
+- Latest tracker/fine-tuned pipeline has not been fully live-tested; BC with
+  fine-tuned perception is unrun. Do not present either as completed.
+- Oracle is a control reference, not an optimality proof.
+- Camera imagery is simulated and composited, not physical camera data.
+- Meshcat replay speed is not a measurement of simulation throughput.
+- Follow-up fixes used failures on the original test set for diagnosis;
+  training-only fine-tuning does not make the reused test set a fresh holdout.
+
+AUTHOR INPUT STILL REQUIRED
+1. Student-authored prose, not simply the previous AI-generated draft.
+2. Both members' confirmed contribution descriptions and AI usage details.
+3. For EACH member, actual overlap (or explicit no overlap) with research or
+   another course. No absence of overlap has been assumed.
+4. Author source verification and final content review. Do not claim these
+   have happened merely because automated compilation/tests passed.
+
+TEMPLATE REFERENCES
+https://www.ieee.org/conferences/publishing/templates.html
+https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/authoring-tools-and-templates/
+The first URL was blocked to the search tool; the official Author Center
+and installed IEEEtran conference class confirm the intended format.
+
+NOVEMBER 30: SHARED PROJECT RESULTS UPDATE
+All results are organized by experimental configuration, not by teammate.
+Captions use "we" throughout. The members remain named only in authorship
+and individual contribution prompts, as required by the course.
+
+Six tables:
+- Setup/contact/input/test-set matrix.
+- Single-arm before/after overall, slide and unseen-song results.
+- Two-gripper classical model/tracker ablation.
+- Frozen two-stylus oracle/screen/camera comparison.
+- Two-stylus camera detector adaptation comparison.
+- Sequential live BC completion and timing.
+
+Three new vector plots (PDF, with PNG previews) accompany existing environment
+images. BC error bars are sample SD across training seeds, not confidence
+intervals. Missing adapted-BC conditions are labelled Not run, not zero.
+
+Rebuild data tables and plots from the repository root:
+  .venv-realtime/bin/python scripts/build_project_report_results.py
+Then compile main.tex with the pdflatex/bibtex sequence above.
+The ZIP already contains generated tables and figures; this script is only
+needed when updating results in the repository, not to compile on Overleaf.
+
+Input provenance: data/provenance.json lists 229 SHA-256-pinned JSON inputs.
+Raw run coverage and counts are checked for the single-arm and two-gripper
+results; single-arm raw totals also match committed aggregate summaries.
+The remaining groups use their committed frozen/follow-up summaries.
+data/project-results.json holds the figure data and exact note counts.
+No new simulation, training, or held-out evaluation was performed for this
+report integration. Models and existing experiment reports are unchanged.
+
+The complete report prose still needs to be written by the authors under
+course policy. These verified displays do not imply author review or a
+finished 3000-word submission. See the earlier policy and authorship notes.

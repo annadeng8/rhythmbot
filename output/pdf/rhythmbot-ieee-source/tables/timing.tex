@@ -1,0 +1,13 @@
+\begin{table}[!t]
+\caption{We measure sequential live BC on Apple M5 with two styluses, $640\times480$ color/shape camera vision and Meshcat publishing. A pass requires maximum accumulated lag $\leq33.3$ ms. Startup and browser latency are excluded. These measurements precede the latest tracker changes.}
+\label{tab:timing}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Controller & Complete (\%) & Wall / sim & Lag passes\\
+\midrule
+MLP BC & 36.5 & 1.002 & 17/33\\
+Diffusion BC & 55.6 & 1.262 & 0/33\\
+\bottomrule
+\end{tabular}
+\end{table}
