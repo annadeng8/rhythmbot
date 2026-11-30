@@ -1,0 +1,377 @@
+{
+  "single_arm": [
+    {
+      "policy": "classical",
+      "label": "Classical",
+      "original": {
+        "charts": 24,
+        "notes": 1810,
+        "completed": 1779,
+        "completion": 0.9828729281767956,
+        "by_kind": {
+          "tap": {
+            "n": 1570,
+            "completed": 1549
+          },
+          "hold": {
+            "n": 183,
+            "completed": 182
+          },
+          "slide": {
+            "n": 57,
+            "completed": 48
+          }
+        },
+        "song_completion": 0.9837251356238698,
+        "slide_completion": 0.8421052631578947
+      },
+      "adapted": {
+        "charts": 24,
+        "notes": 1810,
+        "completed": 1778,
+        "completion": 0.9823204419889503,
+        "by_kind": {
+          "tap": {
+            "n": 1570,
+            "completed": 1544
+          },
+          "hold": {
+            "n": 183,
+            "completed": 182
+          },
+          "slide": {
+            "n": 57,
+            "completed": 52
+          }
+        },
+        "song_completion": 0.9792043399638336,
+        "slide_completion": 0.9122807017543859
+      }
+    },
+    {
+      "policy": "cap-policy_v1",
+      "label": "CAP self-test",
+      "original": {
+        "charts": 24,
+        "notes": 1810,
+        "completed": 1450,
+        "completion": 0.8011049723756906,
+        "by_kind": {
+          "tap": {
+            "n": 1570,
+            "completed": 1246
+          },
+          "hold": {
+            "n": 183,
+            "completed": 159
+          },
+          "slide": {
+            "n": 57,
+            "completed": 45
+          }
+        },
+        "song_completion": 0.7115732368896925,
+        "slide_completion": 0.7894736842105263
+      },
+      "adapted": {
+        "charts": 24,
+        "notes": 1810,
+        "completed": 1457,
+        "completion": 0.8049723756906078,
+        "by_kind": {
+          "tap": {
+            "n": 1570,
+            "completed": 1248
+          },
+          "hold": {
+            "n": 183,
+            "completed": 159
+          },
+          "slide": {
+            "n": 57,
+            "completed": 50
+          }
+        },
+        "song_completion": 0.7151898734177216,
+        "slide_completion": 0.8771929824561403
+      }
+    },
+    {
+      "policy": "cap-policy_v7",
+      "label": "CAP feedback",
+      "original": {
+        "charts": 24,
+        "notes": 1810,
+        "completed": 1544,
+        "completion": 0.8530386740331491,
+        "by_kind": {
+          "tap": {
+            "n": 1570,
+            "completed": 1349
+          },
+          "hold": {
+            "n": 183,
+            "completed": 176
+          },
+          "slide": {
+            "n": 57,
+            "completed": 19
+          }
+        },
+        "song_completion": 0.8119349005424955,
+        "slide_completion": 0.3333333333333333
+      },
+      "adapted": {
+        "charts": 24,
+        "notes": 1810,
+        "completed": 1549,
+        "completion": 0.8558011049723757,
+        "by_kind": {
+          "tap": {
+            "n": 1570,
+            "completed": 1356
+          },
+          "hold": {
+            "n": 183,
+            "completed": 176
+          },
+          "slide": {
+            "n": 57,
+            "completed": 17
+          }
+        },
+        "song_completion": 0.8200723327305606,
+        "slide_completion": 0.2982456140350877
+      }
+    }
+  ],
+  "single_arm_oracle": {
+    "charts": 24,
+    "notes": 1810,
+    "completed": 1791,
+    "completion": 0.9895027624309393,
+    "by_kind": {
+      "tap": {
+        "n": 1570,
+        "completed": 1557
+      },
+      "hold": {
+        "n": 183,
+        "completed": 182
+      },
+      "slide": {
+        "n": 57,
+        "completed": 52
+      }
+    }
+  },
+  "gripper": [
+    {
+      "label": "Oracle",
+      "charts": 11,
+      "notes": 323,
+      "completed": 321,
+      "completion": 0.9938080495356038,
+      "by_kind": {
+        "tap": {
+          "n": 291,
+          "completed": 291
+        },
+        "hold": {
+          "n": 16,
+          "completed": 16
+        },
+        "slide": {
+          "n": 16,
+          "completed": 14
+        }
+      }
+    },
+    {
+      "label": "Original / replace",
+      "charts": 11,
+      "notes": 323,
+      "completed": 313,
+      "completion": 0.9690402476780186,
+      "by_kind": {
+        "tap": {
+          "n": 291,
+          "completed": 291
+        },
+        "hold": {
+          "n": 16,
+          "completed": 16
+        },
+        "slide": {
+          "n": 16,
+          "completed": 6
+        }
+      }
+    },
+    {
+      "label": "Original / merge",
+      "charts": 11,
+      "notes": 323,
+      "completed": 312,
+      "completion": 0.9659442724458205,
+      "by_kind": {
+        "tap": {
+          "n": 291,
+          "completed": 291
+        },
+        "hold": {
+          "n": 16,
+          "completed": 16
+        },
+        "slide": {
+          "n": 16,
+          "completed": 5
+        }
+      }
+    },
+    {
+      "label": "Zigzag / replace",
+      "charts": 11,
+      "notes": 323,
+      "completed": 315,
+      "completion": 0.9752321981424149,
+      "by_kind": {
+        "tap": {
+          "n": 291,
+          "completed": 291
+        },
+        "hold": {
+          "n": 16,
+          "completed": 16
+        },
+        "slide": {
+          "n": 16,
+          "completed": 8
+        }
+      }
+    },
+    {
+      "label": "Zigzag / merge",
+      "charts": 11,
+      "notes": 323,
+      "completed": 319,
+      "completion": 0.9876160990712074,
+      "by_kind": {
+        "tap": {
+          "n": 291,
+          "completed": 291
+        },
+        "hold": {
+          "n": 16,
+          "completed": 16
+        },
+        "slide": {
+          "n": 16,
+          "completed": 12
+        }
+      }
+    }
+  ],
+  "stylus_vision": [
+    {
+      "policy": "classical",
+      "label": "Classical",
+      "concert": {
+        "mean": 0.891640866873065,
+        "sd": 0
+      },
+      "concert-torch": {
+        "mean": 0.8452012383900929,
+        "sd": 0
+      },
+      "adapted": 0.8699690402476781,
+      "merged": 0.8761609907120743
+    },
+    {
+      "policy": "cap-v0",
+      "label": "CAP initial",
+      "concert": {
+        "mean": 0.7801857585139319,
+        "sd": 0
+      },
+      "concert-torch": {
+        "mean": 0.4613003095975232,
+        "sd": 0
+      },
+      "adapted": 0.7863777089783281,
+      "merged": 0.7894736842105263
+    },
+    {
+      "policy": "cap-v1",
+      "label": "CAP feedback 1",
+      "concert": {
+        "mean": 0.7863777089783281,
+        "sd": 0
+      },
+      "concert-torch": {
+        "mean": 0.48606811145510836,
+        "sd": 0
+      },
+      "adapted": 0.7925696594427245,
+      "merged": 0.8018575851393189
+    },
+    {
+      "policy": "cap-v2",
+      "label": "CAP feedback 2",
+      "concert": {
+        "mean": 0.7801857585139319,
+        "sd": 0
+      },
+      "concert-torch": {
+        "mean": 0.5572755417956656,
+        "sd": 0
+      },
+      "adapted": 0.7647058823529411,
+      "merged": 0.7678018575851393
+    },
+    {
+      "policy": "bc-mlp",
+      "label": "MLP BC",
+      "concert": {
+        "mean": 0.37254901960784315,
+        "sd": 0.01760446038104435
+      },
+      "concert-torch": {
+        "mean": 0.5531475748194015,
+        "sd": 0.02323700773828214
+      },
+      "adapted": null,
+      "merged": null
+    },
+    {
+      "policy": "bc-diffusion",
+      "label": "Diffusion BC",
+      "concert": {
+        "mean": 0.5603715170278638,
+        "sd": 0.15934500597470924
+      },
+      "concert-torch": {
+        "mean": 0.5562435500515996,
+        "sd": 0.13063156784331875
+      },
+      "adapted": null,
+      "merged": null
+    }
+  ],
+  "live": [
+    {
+      "label": "MLP BC",
+      "completion": 0.3653250773993808,
+      "wall_per_sim": 1.0017516465157486,
+      "passes": 17,
+      "maxlag": 1.0887308747197189
+    },
+    {
+      "label": "Diffusion BC",
+      "completion": 0.5562435500515995,
+      "wall_per_sim": 1.2617184707473925,
+      "passes": 0,
+      "maxlag": 19.831507707837964
+    }
+  ]
+}
